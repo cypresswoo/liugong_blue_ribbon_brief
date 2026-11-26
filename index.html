@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>瑠公藍飄帶規劃構想</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* 版面：左側固定目錄＋單欄閱讀（約 760px），以「看懂→看示範→做決定→練習」為序；刻意單一淺色主題 */
+:root{
+  color-scheme:light;
+  --bg:#f4f6f8; --paper:#ffffff; --ink:#1b2430; --ink2:#465263; --mute:#7f8a99; --line:#dfe4ea; --line2:#cbd3dc;
+  --blue:#173f6b; --ribbon:#2f7fc8; --sky:#e6f0fa; --gold:#9a7530; --goldbg:#f7f0e1; --seal:#a8322a; --sealbg:#f9e9e7; --green:#2e6b4a; --greenbg:#e5f2ea;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --sans:"PingFang TC","Microsoft JhengHei","微軟正黑體","Noto Sans TC",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 var(--sans);-webkit-text-size-adjust:100%}
+a{color:var(--ribbon)}
+h1,h2,h3{font-family:var(--serif);color:var(--blue);line-height:1.35;margin:0;text-wrap:balance}
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;max-width:1100px;margin:0 auto;padding-block:32px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav.toc{position:sticky;top:calc(24px + env(safe-area-inset-top,0px));align-self:start;font-size:14px}
+nav.toc .lbl{font-size:12px;letter-spacing:.2em;color:var(--mute);margin-bottom:8px}
+nav.toc a{display:block;color:var(--ink2);text-decoration:none;padding:5px 10px;border-left:2px solid var(--line);line-height:1.45}
+nav.toc a:hover{color:var(--blue);border-left-color:var(--ribbon)}
+nav.toc a.on{color:var(--blue);border-left-color:var(--blue);font-weight:700;background:var(--sky)}
+nav.toc .grp{margin-top:12px;font-size:12px;color:var(--mute);padding-left:12px}
+main{min-width:0;max-width:780px}
+header.top{padding-bottom:26px;border-bottom:1px solid var(--line2);margin-bottom:8px}
+.eyebrow{font-size:13px;letter-spacing:.22em;color:var(--gold);font-weight:700}
+header.top h1{font-size:clamp(30px,5vw,44px);margin:8px 0 10px;letter-spacing:.04em}
+header.top .lead{font-size:18px;color:var(--ink2);margin:0 0 14px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--mute)}
+.meta b{color:var(--ink2);font-weight:600}
+section{padding-top:44px;scroll-margin-top:16px}
+section > h2{font-size:clamp(22px,3vw,27px);margin-bottom:6px}
+section > .sub{color:var(--mute);font-size:14.5px;margin:0 0 18px}
+p{margin:0 0 12px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:5px;padding:0 7px;vertical-align:2px;margin-right:6px;white-space:nowrap}
+.tag.core{background:var(--sky);color:var(--blue)}
+.tag.ext{background:var(--goldbg);color:var(--gold)}
+.tag.done{background:var(--greenbg);color:var(--green)}
+.tag.todo{background:var(--sealbg);color:var(--seal)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13.5px;color:var(--ink2);margin:14px 0 0}
+/* 一分鐘看懂 */
+.thesis{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:22px}
+.thesis .big{font-family:var(--serif);font-size:clamp(20px,2.8vw,25px);color:var(--blue);line-height:1.55;margin:0 0 12px}
+.facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:16px}
+.facts div{border-top:2px solid var(--ribbon);padding-top:6px;font-size:13px;color:var(--mute);line-height:1.45}
+.facts b{display:block;font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums;font-family:var(--sans)}
+/* 問題 */
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.why div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.why h3{font-family:var(--sans);font-size:16px;color:var(--ink);margin-bottom:4px}
+.why p{font-size:15px;color:var(--ink2);margin:0}
+/* 架構圖 */
+.flow{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 12px}
+.flow svg{display:block;min-width:640px;width:100%;height:auto}
+.mods{display:grid;gap:10px;margin-top:16px}
+.mod{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.mod .k{font-family:var(--serif);font-size:26px;color:var(--blue);line-height:1;padding-top:3px}
+.mod .k small{display:block;font-family:var(--sans);font-size:12px;color:var(--mute);margin-top:6px}
+.mod h3{font-family:var(--sans);font-size:16.5px;color:var(--ink);margin-bottom:2px}
+.mod p{margin:0;font-size:15px;color:var(--ink2)}
+/* 使用者 */
+.users{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.user{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px}
+.user h3{font-family:var(--sans);font-size:16px;color:var(--ink)}
+.user .who{font-size:13px;color:var(--mute);margin-bottom:8px}
+.user ol{margin:0;padding-left:20px;font-size:14.5px;color:var(--ink2)}
+.user li{margin-bottom:3px}
+/* 示範 */
+.demo{display:grid;gap:30px}
+.shot{margin:0}
+.shot img{width:100%;border-radius:10px;border:1px solid var(--line2);box-shadow:0 6px 20px rgba(23,63,107,.08);display:block;background:#e9edf1}
+.shot figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.dm h3{font-size:20px;margin:2px 0 6px}
+.dm ul{margin:8px 0 0;padding-left:20px;color:var(--ink2);font-size:15px}
+.dm .go{font-size:14px;margin-top:8px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:16px;align-items:start}
+.pair .phone img{border-radius:18px;border:6px solid #1b2430}
+/* 延伸 */
+.ext{display:grid;gap:12px}
+.ext div{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:4px 12px 12px 4px;padding:14px 18px}
+.ext h3{font-family:var(--sans);font-size:16px;color:var(--ink);margin-bottom:3px}
+.ext p{margin:0;font-size:15px;color:var(--ink2)}
+/* 時程 */
+.phases{display:grid;gap:0;position:relative}
+.ph{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;padding:14px 0;border-bottom:1px dashed var(--line2)}
+.ph .when{font-size:13px;color:var(--mute);line-height:1.5}
+.ph .when b{display:block;font-family:var(--serif);font-size:17px;color:var(--blue)}
+.ph ul{margin:0;padding-left:20px;font-size:15px;color:var(--ink2)}
+/* 裁示 */
+.decide{background:var(--paper);border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+.decide .row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:16px 20px;border-top:1px solid var(--line)}
+.decide .row:first-child{border-top:0}
+.decide .n{width:32px;height:32px;border-radius:50%;background:var(--seal);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.decide h3{font-family:var(--sans);font-size:16.5px;color:var(--ink);margin-bottom:2px}
+.decide p{margin:0;font-size:15px;color:var(--ink2)}
+.decide .rec{font-size:13.5px;color:var(--green);margin-top:4px}
+/* 風險表 */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+th{background:#eef2f6;color:var(--ink2);font-weight:700;font-size:13.5px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+/* 小抄 */
+.script{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:6px 22px}
+.beat{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.beat:last-child{border-bottom:0}
+.beat .t{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;line-height:1.5}
+.beat .t b{display:block;color:var(--blue);font-size:15px}
+.beat p{margin:0;font-size:15.5px}
+.beat .say{font-family:var(--serif);color:var(--ink);font-size:16.5px;line-height:1.75}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:10px 0 10px 40px;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink2)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.steps b{color:var(--ink)}
+.tip{background:var(--goldbg);border-radius:10px;padding:10px 14px;font-size:14px;color:#6e5320;margin-top:12px}
+details{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:0 16px;margin-bottom:8px}
+details summary{cursor:pointer;padding:12px 0;font-weight:700;list-style:none;display:flex;gap:10px;justify-content:space-between}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"看建議回答";font-weight:400;font-size:12.5px;color:var(--ribbon);white-space:nowrap;padding-top:2px}
+details[open] summary::after{content:"收合"}
+details p{font-size:15px;color:var(--ink2);padding-bottom:12px;margin:0}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.links a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.links a b{display:block;color:var(--blue)}
+.links a span{font-size:12.5px;color:var(--mute);word-break:break-all}
+.links a:hover{border-color:var(--ribbon)}
+footer{margin-top:50px;padding-top:16px;border-top:1px solid var(--line2);font-size:12.5px;color:var(--mute);line-height:1.7}
+:focus-visible{outline:2px solid var(--ribbon);outline-offset:2px}
+@media (max-width:960px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:0;padding-block:20px 60px}
+  nav.toc{position:static;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+  nav.toc .lbl,nav.toc .grp{display:none}
+  nav.toc a{border:1px solid var(--line2);border-radius:99px;padding:3px 12px;font-size:13.5px;background:var(--paper)}
+  nav.toc a.on{border-color:var(--blue)}
+}
+@media (max-width:640px){
+  .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .why,.users,.links{grid-template-columns:minmax(0,1fr)}
+  .pair{grid-template-columns:minmax(0,1fr)}
+  .pair .phone{max-width:220px}
+  .ph{grid-template-columns:minmax(0,1fr);gap:4px}
+  .beat{grid-template-columns:minmax(0,1fr);gap:2px}
+  .mod{grid-template-columns:56px minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:#fff;color:#000}nav.toc{display:none}.shell{grid-template-columns:1fr}details{break-inside:avoid}details > p{display:block}}
+</style>
+
+</head>
+<body>
+<div class="shell">
+<nav class="toc" aria-label="目錄">
+  <div class="lbl">目錄</div>
+  <a href="#summary">一分鐘看懂</a>
+  <a href="#why">為什麼要做</a>
+  <a href="#structure">平台的五件事</a>
+  <a href="#users">誰會用、怎麼用</a>
+  <a href="#demo">已完成的示範</a>
+  <a href="#plus">延伸構想</a>
+  <a href="#phases">分階段推動</a>
+  <a href="#decide">請長官裁示</a>
+  <a href="#risks">前提與風險</a>
+  <div class="grp">報告者專用</div>
+  <a href="#script">三分鐘講稿</a>
+  <a href="#run">示範操作順序</a>
+  <a href="#qa">長官可能會問</a>
+  <a href="#links">連結一覽</a>
+</nav>
+
+<main>
+<header class="top">
+  <div class="eyebrow">規劃構想說明．報告前練習用</div>
+  <h1>瑠公藍飄帶</h1>
+  <p class="lead">山有綠手指，水有藍飄帶。以瑠公圳為主軸，把大臺北僅存的水圳記憶，串成一條看得到、走得到、蓋得到章的文化路徑。</p>
+  <div class="meta"><span><b>主辦名義</b>　農業部農田水利署瑠公管理處（規劃中）</span><span><b>整理日期</b>　115 年 11 月 26 日</span><span><b>狀態</b>　概念示範網站已上線</span></div>
+  <div class="legend"><span><span class="tag core">核心構想</span>規劃人提出的構想</span><span><span class="tag ext">延伸</span>依核心構想延伸的建議，尚待討論</span><span><span class="tag done">已完成</span>示範網站已做出來</span></div>
+</header>
+
+<section id="summary">
+  <h2>一分鐘看懂</h2>
+  <div class="thesis">
+    <p class="big">臺北市大地工程處用「臺北大縱走」把環繞盆地的山串成綠手指。瑠公管理處可以用水圳，串出臺北的藍飄帶。</p>
+    <p>瑠公圳大多已加蓋成道路，民眾看不見、也常認錯。「瑠公藍飄帶」是一個線上平台：用老照片與古地圖讓人看見水圳，用遊程帶外國旅客走進水圳，用手機集章帶國內民眾走到現場，集滿後兌換瑠公管理處繪畫比賽作品製成的限量紀念品；未來再開放文史工作者登錄課程，成為大臺北水圳文化的共同平台。</p>
+    <div class="facts">
+      <div><b>518</b>水圳線、埤塘、汴頭圖徵</div>
+      <div><b>209</b>可疊加的古地圖與航照</div>
+      <div><b>6</b>章老照片故事</div>
+      <div><b>3</b>站集章（第一段）</div>
+      <div><b>4</b>條水圳遊程</div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <h2>為什麼要做</h2>
+  <p class="sub">四個現況，也是四個機會</p>
+  <div class="why">
+    <div><h3>水圳看不見了</h3><p>瑠公圳在 1970 到 1990 年代陸續廢止、加蓋，今天只剩零星的明渠、水門、石碑與地名。</p></div>
+    <div><h3>大家常認錯</h3><p>很多人以為新生南路底下就是瑠公圳，其實那是日治時期的排水溝「堀川」。臺大校門旁的「瑠公圳原址」碑，也有學者考證其實是霧裡薛圳舊址。</p></div>
+    <div><h3>管理處的成果沒有出口</h3><p>瑠公管理處長年辦繪畫比賽，累積許多畫水圳、畫田野的作品，目前缺少讓一般民眾持續接觸的管道。</p></div>
+    <div><h3>集章模式已被證明可行</h3><p>臺北大縱走以分段集章帶動民眾走山。水圳遺跡多在市區、捷運可達，更適合親子、學校與外國旅客。</p></div>
+  </div>
+</section>
+
+<section id="structure">
+  <h2>平台的五件事</h2>
+  <p class="sub">看、走、蓋、換、參與，底下由一張水系圖支撐</p>
+  <div class="flow" role="img" aria-label="平台架構：看、走、蓋、換、參與五個環節，以瑠公圳水系圖為底座">
+    <svg viewBox="0 0 720 230" xmlns="http://www.w3.org/2000/svg">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f7fc8"/></marker></defs>
+      <path d="M20 40 C140 10 220 70 360 40 S600 10 700 40" stroke="#2f7fc8" stroke-width="8" fill="none" stroke-linecap="round" opacity=".18"/>
+      <g font-family="Noto Serif TC,Songti TC,serif" font-weight="700" text-anchor="middle">
+        <g><rect x="14" y="62" width="118" height="84" rx="12" fill="#e6f0fa"/><text x="73" y="96" font-size="24" fill="#173f6b">看</text><text x="73" y="124" font-size="13" fill="#465263" font-family="PingFang TC,Microsoft JhengHei,sans-serif" font-weight="400">老照片故事地圖</text></g>
+        <g><rect x="156" y="62" width="118" height="84" rx="12" fill="#e6f0fa"/><text x="215" y="96" font-size="24" fill="#173f6b">走</text><text x="215" y="124" font-size="13" fill="#465263" font-family="PingFang TC,Microsoft JhengHei,sans-serif" font-weight="400">水圳遊程</text></g>
+        <g><rect x="298" y="62" width="118" height="84" rx="12" fill="#e6f0fa"/><text x="357" y="96" font-size="24" fill="#173f6b">蓋</text><text x="357" y="124" font-size="13" fill="#465263" font-family="PingFang TC,Microsoft JhengHei,sans-serif" font-weight="400">藍飄帶集章</text></g>
+        <g><rect x="440" y="62" width="118" height="84" rx="12" fill="#f9e9e7"/><text x="499" y="96" font-size="24" fill="#a8322a">換</text><text x="499" y="124" font-size="13" fill="#465263" font-family="PingFang TC,Microsoft JhengHei,sans-serif" font-weight="400">繪畫限量紀念品</text></g>
+        <g><rect x="582" y="62" width="124" height="84" rx="12" fill="#f7f0e1"/><text x="644" y="96" font-size="24" fill="#9a7530">參與</text><text x="644" y="124" font-size="13" fill="#465263" font-family="PingFang TC,Microsoft JhengHei,sans-serif" font-weight="400">文史工作者登錄</text></g>
+      </g>
+      <g stroke="#2f7fc8" stroke-width="2" marker-end="url(#ar)"><path d="M134 104H152"/><path d="M276 104H294"/><path d="M418 104H436"/><path d="M560 104H578"/></g>
+      <rect x="14" y="170" width="692" height="44" rx="10" fill="#173f6b"/>
+      <text x="360" y="198" text-anchor="middle" font-size="14.5" fill="#ffffff" font-family="PingFang TC,Microsoft JhengHei,sans-serif">底座：瑠公圳水系圖（歷史圳路＋古地圖＋街景），所有站點與故事都從這裡取位置</text>
+      <g stroke="#cbd3dc" stroke-width="1.5" stroke-dasharray="3 4"><path d="M73 148V168"/><path d="M215 148V168"/><path d="M357 148V168"/><path d="M499 148V168"/><path d="M644 148V168"/></g>
+    </svg>
+  </div>
+  <div class="mods">
+    <div class="mod"><div class="k">看</div><div><h3><span class="tag core">核心構想</span>老照片故事地圖與今昔對照</h3><p>5 到 6 個故事點，地圖像鳥瞰一樣一站一站飛過去，畫面呈現老照片與短文；其中一張照片會「動起來」幾秒，作為記憶點。重點地標另有今昔對照，拖曳就能比較過去與現在。</p></div></div>
+    <div class="mod"><div class="k">走</div><div><h3><span class="tag core">核心構想</span>水圳遊程（主打外國旅客）</h3><p>比照旅遊平台的頁面，做 3 到 4 條文化路徑遊程，主打「大臺北僅存的水圳記憶」，提供外語導覽。</p></div></div>
+    <div class="mod"><div class="k">蓋</div><div><h3><span class="tag core">核心構想</span>藍飄帶集章（主打國內民眾）</h3><p>有些故事要到現場才能解鎖。走到站點，用手機蓋下限量圖章，存在手機裡，分段收集。</p></div></div>
+    <div class="mod"><div class="k">換</div><div><h3><span class="tag core">核心構想</span>繪畫限量紀念品</h3><p>集滿一段，兌換以瑠公管理處繪畫比賽作品製作的限量紀念品，要挑真正漂亮的作品。</p></div></div>
+    <div class="mod"><div class="k">參與</div><div><h3><span class="tag core">核心構想</span>文史工作者登錄課程</h3><p>整套網站成為線上平台，歡迎各路文史工作者登錄課程與導覽。</p></div></div>
+    <div class="mod"><div class="k" style="font-size:20px">底座</div><div><h3><span class="tag core">核心構想</span>瑠公圳水系圖＋一鍵街景</h3><p>套疊瑠公圳歷史渠道、臺北市歷史圖資與中研院古地圖，供古圳文化調查快速定位；任何一點都能一鍵開啟 Google 街景看現況。</p></div></div>
+  </div>
+</section>
+
+<section id="users">
+  <h2>誰會用、怎麼用</h2>
+  <p class="sub">同一套內容，依對象走不同的路</p>
+  <div class="users">
+    <div class="user"><h3>國內民眾、親子</h3><div class="who">主打：藍飄帶集章</div><ol><li>手機打開集章頁，不用下載 App</li><li>依地圖走到第一站，按「我到了」</li><li>GPS 確認後蓋下限量圖章</li><li>集滿三站，至管理處兌換紀念品</li></ol></div>
+    <div class="user"><h3>外國旅客</h3><div class="who">主打：付費導覽遊程</div><ol><li>在遊程頁切換英文，挑選路線</li><li>預訂日期與人數</li><li>跟著外語導覽員步行或騎單車</li><li>用老照片對照現場，帶走明信片</li></ol></div>
+    <div class="user"><h3>文史工作者、學校</h3><div class="who">主打：共同策展</div><ol><li>登錄導覽、講座或親子課程</li><li>經管理處審核後上架</li><li>提供老照片與口述，豐富故事地圖</li><li>學校可帶隊校外教學並團體集章</li></ol></div>
+  </div>
+</section>
+
+<section id="demo">
+  <h2>已完成的示範</h2>
+  <p class="sub">以下畫面都可以在示範網站上實際操作（頂端標示「概念示範版」，兌換與預訂尚未開放）</p>
+  <div class="demo">
+    <div class="dm">
+      <figure class="shot"><img src="img/home.jpg" alt="瑠公藍飄帶首頁，以 1934 年瑠公圳水門老照片為主視覺" loading="lazy"><figcaption>首頁：以 1934 年瑠公圳水門老照片為主視覺</figcaption></figure>
+    </div>
+    <div class="dm">
+      <span class="tag done">已完成</span><h3>老照片故事：6 章鳥瞰飛越</h3>
+      <div class="pair">
+        <figure class="shot"><img src="img/story.jpg" alt="故事地圖第二章，1939 年瑠公水利組合區域圖疊在立體地形上，右側為 1934 年水門照片與文字" loading="lazy"><figcaption>第 2 章：1939 年瑠公水利組合區域圖疊在立體地形上</figcaption></figure>
+        <figure class="shot phone"><img src="img/mobile.jpg" alt="故事地圖手機畫面" loading="lazy"><figcaption>手機版</figcaption></figure>
+      </div>
+      <ul>
+        <li>由新店往北：石硿、碧潭取水口、景美梘尾、公館臺大、九汴頭、新生南路堀川。</li>
+        <li>每到一站，鏡頭傾斜飛入，淡入當年的古地圖，圳路以藍色高亮。</li>
+        <li>第 2 章 1934 年水門照片會讓水面流動約 4 秒，可按「讓照片動起來」重播。</li>
+        <li>照片只用公有領域或 CC 授權，文案依史料改寫並附來源，有爭議的年份照實註明。</li>
+      </ul>
+    </div>
+    <div class="dm">
+      <span class="tag done">已完成</span><h3>今昔對照：拖曳比較過去與現在</h3>
+      <figure class="shot"><img src="img/compare.jpg" alt="今昔對照頁：左側為碧潭瑠公圳牌樓老照片，右側為引水石硿現況，中間有可拖曳的圓鈕" loading="lazy"><figcaption>地標五：碧潭瑠公圳牌樓（昔）與引水石硿（今）</figcaption></figure>
+      <ul>
+        <li>收錄四組：地標五碧潭牌樓與引水石硿、碧潭水門 1934 與 2006、景美舊木梘與新水橋、地標六圳路水門合影與今日臺大校門。</li>
+        <li>可拖曳中間圓鈕，也可切換並排；手機可用手指拖曳。</li>
+        <li>同一功能也嵌在故事地圖第 2、3、4 章，以及集章第一站（臺大校門）。</li>
+        <li>地標五、地標六照片取自《循圳尋城》網站，提供者與授權待確認，正式公開前須補齊。</li>
+      </ul>
+    </div>
+    <div class="dm">
+      <span class="tag done">已完成</span><h3>藍飄帶集章：第一段城南三站</h3>
+      <figure class="shot"><img src="img/stamps.jpg" alt="集章冊已蓋滿三枚圖章：臺大校門、瑠公公園、八號橋" loading="lazy"><figcaption>集章冊：三枚圖章各有圖案，印有限量序號</figcaption></figure>
+      <ul>
+        <li><b>第一站　臺大校門．瑠公圳原址碑</b>：一塊身世有爭議的紀念碑。</li>
+        <li><b>第二站　瑠公公園（大安路與忠孝東路口）</b>：曾是「大灣」陂塘的水利會土地，入口有水車意象。</li>
+        <li><b>第三站　信義路八號橋（文昌街）</b>：橋在文昌街卻叫信義路，因為 1954 年完工時這段路就叫信義路。</li>
+        <li>走到站點 60 至 70 公尺內，手機 GPS 確認後蓋章；「展示模式」可在會議室直接示範。</li>
+      </ul>
+    </div>
+    <div class="dm">
+      <span class="tag done">已完成</span><h3>集滿兌換：繪畫限量紀念品（概念品）</h3>
+      <figure class="shot"><img src="img/gift.jpg" alt="紀念品概念：裱框限量版畫、明信片三入組、完成編號證書、帆布提袋" loading="lazy"><figcaption>概念品：限量版畫附編號證書、明信片三入組、帆布提袋</figcaption></figure>
+      <p style="margin-top:10px">示意畫作暫用日治時期畫家石川欽一郎的水彩（已屬公有領域）。正式品項將從瑠公管理處繪畫比賽作品中挑選，取得作者授權後製作，每段限量 300 份並附編號。</p>
+    </div>
+    <div class="dm">
+      <span class="tag done">已完成</span><h3>水圳遊程：4 條文化路徑，中英切換</h3>
+      <figure class="shot"><img src="img/tours.jpg" alt="遊程列表頁，三張遊程卡片" loading="lazy"><figcaption>遊程列表：版面參考旅遊預訂平台</figcaption></figure>
+      <ul>
+        <li>城南水路散步：從臺大校門到八號橋（3.5 小時，可順路集章）</li>
+        <li>郭錫瑠的開圳路：碧潭水門到景美梘尾（4 小時，中英日）</li>
+        <li>石硿與青潭：大坪林圳單車行（3 小時）</li>
+        <li>Then &amp; Now：臺大校園瑠公圳老照片散步（2 小時，英語為主）</li>
+      </ul>
+      <p class="go">價格均標示為示範價格，按「立即預訂」只會顯示尚未開放。頁面刻意不放評分與評論。</p>
+    </div>
+    <div class="dm">
+      <span class="tag done">已完成</span><h3>瑠公圳水系圖＋一鍵街景</h3>
+      <figure class="shot"><img src="img/map.jpg" alt="水系圖：大安支線以黃色高亮，疊上 1939 年瑠公水利組合區域圖" loading="lazy"><figcaption>水系圖：選取「大安支線」並疊上 1939 年瑠公水利組合區域圖</figcaption></figure>
+      <ul>
+        <li>水圳資料 518 個圖徵（依名稱整理為 453 條目），分瑠公水圳、其他水圳、排水溝渠、自然水系四類。</li>
+        <li>古地圖 209 張，來自臺北市都市發展局與中研院，可調透明度對照今日地圖。</li>
+        <li>點任何圳路或位置，可看街景、開 Google 地圖、複製座標、分享畫面連結。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="plus">
+  <h2>延伸構想</h2>
+  <p class="sub">依核心構想延伸的建議，尚未與管理處討論，報告時可視長官興趣提出</p>
+  <div class="ext">
+    <div><h3><span class="tag ext">延伸</span>藍飄帶分段藍圖</h3><p>第一段城南三站試辦後，依序推出第二段「新店源頭」（引水石硿、碧潭取水口、新店瑠公公園旁仍在流動的幹線露明段），第三段「景美公館」（景尾街開道碑、2025 年列市定古蹟的霧裡薛圳明渠、臺大瑠公圳水源池）。每段一套圖章、一款紀念品，逐年串成完整的藍飄帶。</p></div>
+    <div><h3><span class="tag ext">延伸</span>繪畫比賽與紀念品形成年度循環</h3><p>比賽主題結合藍飄帶站點（例如「我走過的水圳」），簡章預先納入授權條款。得獎作品成為下一段的紀念品，集章的人又成為下一屆的參賽者。</p></div>
+    <div><h3><span class="tag ext">延伸</span>老照片與口述徵集</h3><p>邀請地方耆老、校友、社區提供老照片與記憶，經授權後加入故事地圖。平台的內容會隨參與者一起長大。</p></div>
+    <div><h3><span class="tag ext">延伸</span>校園版</h3><p>提供國小鄉土課程與校外教學使用的教師手冊，讓班級以團體方式集章。</p></div>
+    <div><h3><span class="tag ext">延伸</span>正名與澄清</h3><p>把「新生南路堀川」「原址碑」這類常見誤認寫成故事，讓平台成為民眾查證水圳說法的可信來源，也呈現管理處的專業。</p></div>
+    <div><h3><span class="tag ext">延伸</span>成效看得見</h3><p>集章到訪人次、完成數、兌換數、遊程參加人數，都可以自動統計，納入管理處年度成果。</p></div>
+    <div><h3><span class="tag ext">延伸</span>水系圖回饋本業</h3><p>水系圖與古地圖目錄同樣可作為管理處查找歷史圳路位置的參考底圖，供業務人員內部使用。</p></div>
+  </div>
+</section>
+
+<section id="phases">
+  <h2>分階段推動</h2>
+  <p class="sub">先小規模試辦，確認有人用、有人來，再擴充</p>
+  <div class="phases">
+    <div class="ph"><div class="when"><b>現在</b>示範完成</div><ul><li>示範網站上線：故事地圖、集章、遊程、玩法說明、水系圖</li><li>集章三站完成座標查證</li></ul></div>
+    <div class="ph"><div class="when"><b>第一階段</b>試辦準備<br>建議約 2 個月</div><ul><li>三站現場勘查，確認站點與判定範圍</li><li>文案待查證事項請管理處確認口徑</li><li>挑選繪畫作品並取得授權，製作紀念品</li><li>建置集章後端：統一發放序號、兌換時掃碼核銷</li><li>內部同仁試走</li></ul></div>
+    <div class="ph"><div class="when"><b>第二階段</b>試辦活動</div><ul><li>開放第一段集章，限量 300 份</li><li>城南水路散步遊程試辦數梯次</li><li>蒐集回饋與到訪數據</li></ul></div>
+    <div class="ph"><div class="when"><b>第三階段</b>擴充</div><ul><li>推出第二段「新店源頭」</li><li>外語遊程培訓導覽員並上架</li><li>啟動老照片與口述徵集</li></ul></div>
+    <div class="ph"><div class="when"><b>第四階段</b>平台化</div><ul><li>開放文史工作者登錄課程與導覽</li><li>建立審核與上架機制</li></ul></div>
+  </div>
+</section>
+
+<section id="decide">
+  <h2>請長官裁示</h2>
+  <p class="sub">報告的目的，是讓以下五件事有方向</p>
+  <div class="decide">
+    <div class="row"><div class="n">1</div><div><h3>主辦名義與窗口</h3><p>同意以瑠公管理處名義推動「瑠公藍飄帶」，並指定對外窗口與內容審核人。</p></div></div>
+    <div class="row"><div class="n">2</div><div><h3>第一段試辦站點</h3><p>以臺大校門、瑠公公園、信義路八號橋三站試辦集章，先完成現勘。</p><p class="rec">建議：八號橋周邊目前為建築工地，若現勘不宜，可改以新店瑠公公園或霧裡薛圳明渠替代。</p></div></div>
+    <div class="row"><div class="n">3</div><div><h3>紀念品與數量</h3><p>同意自歷屆繪畫比賽作品中遴選，取得作者授權後製作限量紀念品，並確認數量與經費來源。</p></div></div>
+    <div class="row"><div class="n">4</div><div><h3>系統維運</h3><p>正式集章需要伺服器統一發號與核銷，請確認由誰維運，以及資料如何保存。</p></div></div>
+    <div class="row"><div class="n">5</div><div><h3>遊程營運方式</h3><p>外語遊程由管理處自辦、委託導覽團體，或與旅遊通路合作，先擇一試辦。</p></div></div>
+  </div>
+</section>
+
+<section id="risks">
+  <h2>前提與風險</h2>
+  <p class="sub">都有對應做法，報告時可主動說明</p>
+  <div class="tbl"><table>
+    <thead><tr><th>項目</th><th>現況</th><th>對應做法</th></tr></thead>
+    <tbody>
+      <tr><td>站點現況</td><td>八號橋北側明渠 2024 年已被建案覆蓋，目前為工地<br>原址碑精確位置待現場確認</td><td>正式開放前派員現勘<br>必要時替換站點</td></tr>
+      <tr><td>說法爭議</td><td>原址碑處有學者考證為霧裡薛圳舊址<br>八號橋下水道是否屬瑠公圳本身待查證</td><td>文案已並陳兩說，把爭議變成故事<br>口徑請管理處確認</td></tr>
+      <tr><td>照片授權</td><td>故事與遊程照片為公有領域或 CC 授權，並標示出處<br>地標五、地標六照片取自《循圳尋城》，提供者與授權待確認</td><td>正式公開前向提供者取得授權並補標出處</td></tr>
+      <tr><td>作品授權</td><td>繪畫比賽作者多為學生</td><td>取得作者及監護人授權<br>往後簡章預先納入授權條款</td></tr>
+      <tr><td>防弊</td><td>手機定位與手機內紀錄都可能被竄改</td><td>伺服器統一發號<br>兌換時由服務人員掃碼核銷<br>必要時加現場 QR 立牌</td></tr>
+      <tr><td>個人資料</td><td>若以手機號碼或 Email 綁定集章紀錄，即涉及個資</td><td>依個人資料保護法辦理告知與保存期限</td></tr>
+      <tr><td>名義使用</td><td>示範網站以管理處名義呈現，已標示概念示範版並設定不被搜尋引擎收錄</td><td>管理處同意後再正式對外宣傳</td></tr>
+      <tr><td>史料年份</td><td>石硿開工與鑿通年等，文獻說法不一</td><td>網頁註明「待考證」<br>以管理處或會誌記載為準</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="script">
+  <h2>三分鐘講稿</h2>
+  <p class="sub">報告者專用。照著念也可以，重點是每段的第一句</p>
+  <div class="script">
+    <div class="beat"><div class="t"><b>開場</b>0:00–0:30</div><p class="say">臺北的山，有大地處的臺北大縱走串成綠手指。臺北的水，我們想請瑠公管理處串一條藍飄帶。</p></div>
+    <div class="beat"><div class="t"><b>問題</b>0:30–1:00</div><p class="say">瑠公圳大多已經加蓋，民眾看不到，還常認錯，像新生南路底下其實是日治的排水溝。管理處有很好的繪畫比賽成果，也缺一個讓大家持續接觸的地方。</p></div>
+    <div class="beat"><div class="t"><b>做法</b>1:00–1:45</div><p class="say">平台做五件事：看老照片故事、走水圳遊程、到現場蓋章、集滿換繪畫紀念品，未來再開放文史工作者登錄課程。國內民眾主打集章，外國旅客主打導覽遊程。</p></div>
+    <div class="beat"><div class="t"><b>示範</b>1:45–2:30</div><p class="say">示範網站已經做好，我直接打開給長官看。（依下一節的順序操作，時間不夠就只看故事地圖和集章）</p></div>
+    <div class="beat"><div class="t"><b>請示</b>2:30–3:00</div><p class="say">今天想請長官決定三件事：是否以管理處名義推動、第一段三站試辦、紀念品從繪畫比賽作品中挑選並取得授權。系統維運和遊程營運方式，可以後續再議。</p></div>
+  </div>
+</section>
+
+<section id="run">
+  <h2>示範操作順序</h2>
+  <p class="sub">約 5 分鐘。報告前先照順序走一遍</p>
+  <ol class="steps">
+    <li><b>首頁</b>：先停 5 秒讓長官看主視覺，點「看老照片故事」。</li>
+    <li><b>故事地圖</b>：按「開始旅程」，飛到第 1 站。按「下一站」到第 2 章，等水面動起來，指出照片裡刻著「瑠公圳」的水門。再到第 3 章，看 1908 年的木梘。</li>
+    <li><b>今昔對照</b>：打開地標五，把中間圓鈕左右拖曳，再切換「並排」。</li>
+    <li><b>集章頁</b>：打開「展示模式」，依序蓋三枚章，展示蓋章動畫與限量序號，最後往下捲到兌換畫面。</li>
+    <li><b>玩法說明</b>：捲到「集滿的人，帶走一幅水圳的畫」，介紹紀念品概念。</li>
+    <li><b>遊程</b>：打開「城南水路散步」，再切換右上角 EN，說明外國旅客版。</li>
+    <li><b>水系圖</b>（時間夠再看）：搜尋「大安支線」，點「看街景」。</li>
+  </ol>
+  <div class="tip">報告前：先在集章頁最下方按「清除我的集章紀錄」，示範時才能從零開始蓋。網路要穩定，故事地圖第一次載入約需數秒。</div>
+</section>
+
+<section id="qa">
+  <h2>長官可能會問</h2>
+  <p class="sub">先自己想答案，再展開看建議回答</p>
+  <details><summary>這跟臺北大縱走有什麼不同？</summary><p>大縱走走山，藍飄帶走水。水圳遺跡多在市區，步行或搭捷運就能到，更適合親子、學校與外國旅客，也能結合管理處自己的繪畫比賽成果。</p></details>
+  <details><summary>為什麼用網頁，不做 App？</summary><p>民眾不用下載、不用註冊，外國旅客也能直接用；內容更新不需要上架審核，維護成本低。</p></details>
+  <details><summary>民眾會不會在家裡就把章蓋完？</summary><p>示範版只用手機定位判定。正式版由伺服器統一發號，兌換時由服務人員掃碼核銷，必要時再加現場 QR 立牌，限量與不重複兌換都能確保。</p></details>
+  <details><summary>原址碑的說法有爭議，會不會惹麻煩？</summary><p>文案已並陳兩種說法，把爭議變成故事的一部分，民眾反而更有興趣。正式上線前，口徑請管理處確認。</p></details>
+  <details><summary>照片和畫作可以用嗎？</summary><p>示範網站的照片都是公有領域或 CC 授權並標示出處。繪畫作品要先取得作者授權，學生作品需監護人同意，往後的比賽簡章可預先納入授權條款。</p></details>
+  <details><summary>要花多少錢？</summary><p>示範網站是靜態網站，放在免費主機即可運作。正式上線的主要支出在紀念品製作、集章後端的雲端服務，以及外語導覽員培訓。數量確定後再估算金額。</p></details>
+  <details><summary>第一段為什麼選這三站？</summary><p>三站都在大安區，捷運可達，各代表一種水圳記憶：一塊有爭議的碑、一片曾是陂塘的水利會土地、一座找不到河的橋，串起來就是一段好走、好說的故事。</p></details>
+  <details><summary>八號橋現在是工地，還能當站點嗎？</summary><p>要先現勘。橋名柱若仍在、可安全到達，就保留；不宜的話，可改用新店瑠公公園或溫州街的霧裡薛圳明渠替代。</p></details>
+</section>
+
+<section id="links">
+  <h2>連結一覽</h2>
+  <p class="sub">示範網站（概念示範版）</p>
+  <div class="links">
+    <a href="https://cypresswoo.github.io/liugong_blue_ribbon/" target="_blank" rel="noopener"><b>瑠公藍飄帶首頁</b><span>cypresswoo.github.io/liugong_blue_ribbon/</span></a>
+    <a href="https://cypresswoo.github.io/liugong_blue_ribbon/story/index.html" target="_blank" rel="noopener"><b>老照片故事</b><span>…/liugong_blue_ribbon/story/</span></a>
+    <a href="https://cypresswoo.github.io/liugong_blue_ribbon/compare.html" target="_blank" rel="noopener"><b>今昔對照</b><span>…/liugong_blue_ribbon/compare.html</span></a>
+    <a href="https://cypresswoo.github.io/liugong_blue_ribbon/stamps.html" target="_blank" rel="noopener"><b>藍飄帶集章</b><span>…/liugong_blue_ribbon/stamps.html</span></a>
+    <a href="https://cypresswoo.github.io/liugong_blue_ribbon/howto.html" target="_blank" rel="noopener"><b>玩法說明與紀念品</b><span>…/liugong_blue_ribbon/howto.html</span></a>
+    <a href="https://cypresswoo.github.io/liugong_blue_ribbon/tours.html" target="_blank" rel="noopener"><b>水圳遊程</b><span>…/liugong_blue_ribbon/tours.html</span></a>
+    <a href="https://cypresswoo.github.io/liugong_blue_ribbon/map.html" target="_blank" rel="noopener"><b>瑠公圳水系圖</b><span>…/liugong_blue_ribbon/map.html</span></a>
+  </div>
+  <footer>
+    本說明頁供內部報告練習使用。示範網站之照片皆為公有領域或 CC 授權，出處標示於各頁；紀念品示意畫作為石川欽一郎〈絹本水彩〉（公有領域）。底圖：內政部國土測繪中心；古地圖：中央研究院人社中心 GIS 專題中心、臺北市政府都市發展局。延伸構想尚未與瑠公管理處討論。
+  </footer>
+</section>
+</main>
+</div>
+
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav.toc a'));
+  var map={}; links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
+  if(!('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ links.forEach(function(a){a.classList.remove('on');}); var a=map[e.target.id]; if(a) a.classList.add('on'); } });
+  },{rootMargin:'-20% 0px -70% 0px'});
+  document.querySelectorAll('main section[id]').forEach(function(s){ io.observe(s); });
+})();
+</script>
+</body>
+</html>
